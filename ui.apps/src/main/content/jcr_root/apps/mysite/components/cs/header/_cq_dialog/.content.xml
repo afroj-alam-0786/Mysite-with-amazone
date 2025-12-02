@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="header"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    helpPath="https://www.adobe.com/go/aem_cmp_breadcrumb_v2">
+ <content
+    jcr:primaryType="nt:unstructured"
+    sling:resourceType="granite/ui/components/coral/foundation/tabs">
+
+    <items jcr:primaryType="nt:unstructured">
+
+        <!-- TAB 1: LOGO -->
+        <logoTab
+            jcr:primaryType="nt:unstructured"
+            jcr:title="Logo"
+            sling:resourceType="granite/ui/components/coral/foundation/container">
+
+            <items jcr:primaryType="nt:unstructured">
+                <logoImage
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                    fieldLabel="Logo Image"
+                    name="./logo"
+                    rootPath="/content/dam"/>
+
+                <logoLink
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldLabel="Logo Link"
+                    name="./logoLink"/>
+            </items>
+
+        </logoTab>
+
+        <!-- TAB 2: MENU ITEMS -->
+        <menuTab
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/container"
+            jcr:title="Navigation Menu">
+
+            <items jcr:primaryType="nt:unstructured">
+
+                <!-- MULTIFIELD: NAVIGATION ITEMS -->
+                <navigationItems
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                    fieldLabel="Navigation Items"
+                    name="./navigationItems"
+                    composite="{Boolean}true">
+
+                    <field
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                        <items jcr:primaryType="nt:unstructured">
+
+                            <title
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                name="./title"
+                                fieldLabel="Menu Title"/>
+
+                            <link
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                name="./link"
+                                fieldLabel="Page Link"
+                                rootPath="/content"/>
+                        </items>
+
+                    </field>
+
+                </navigationItems>
+
+                <!-- SEARCH ENABLE -->
+                <enableSearch
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                    fieldLabel="Enable Search Box"
+                    name="./enableSearch"
+                    text="Show Search Box"
+                    value="true"
+                    uncheckedValue="false"/>
+
+                <!-- LOGIN/LOGOUT ENABLE -->
+                <enableLogin
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                    fieldLabel="Enable Login/Logout"
+                    name="./enableLogin"
+                    text="Show Login &amp; Logout Buttons"
+                    value="true"
+                    uncheckedValue="false"/>
+
+            </items>
+
+        </menuTab>
+
+        <!-- TAB 3: OPTIONAL SETTINGS -->
+        <settingsTab
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/container"
+            jcr:title="Settings">
+
+            <items jcr:primaryType="nt:unstructured">
+
+                <stickyHeader
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                    name="./stickyHeader"
+                    text="Enable Sticky Header"
+                    value="true"/>
+            </items>
+        </settingsTab>
+
+    </items>
+
+</content>
+
+
+</jcr:root>

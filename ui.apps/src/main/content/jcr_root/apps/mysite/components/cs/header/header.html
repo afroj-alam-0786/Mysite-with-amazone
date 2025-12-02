@@ -1,0 +1,37 @@
+<div class="cmp-header">
+
+    <!-- Left: LOGO -->
+    <div class="cmp-header__logo">
+        <a href="${properties.logoLink}">
+    <img src="${properties.logo}" alt="Logo" />
+    </a>
+
+    </div>
+
+    <!-- Center: SEARCH + NAVIGATION -->
+    <div class="cmp-header__center">
+
+        <!-- Search box -->
+        <div class="cmp-header__search" data-sly-test="${properties.enableSearch}">
+            <input class="cmp-header__search-input" type="text" placeholder="Search..."/>
+             <button class="bt-search-btn">Search</button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <ul class="cmp-header__nav-list">
+                <li data-sly-repeat.item="${model.navigationItems}">
+                    <a class="cmp-header__nav-link" href="${item.link}">${item.title}</a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- Right: Login / Logout -->
+    <div class="cmp-header__right" data-sly-test="${properties.enableLogin}">
+        <button class="cmp-header__btn">Sign in</button>
+        <button class="cmp-header__btn">Sign up</button>
+    </div>
+
+</div>
